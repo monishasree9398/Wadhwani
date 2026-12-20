@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #142B4A;
+  --color-navy-dark: #0B1B30;
+  --color-navy-light: #1E3E68;
+  --color-navy-muted: #2B4B75;
+  --color-accent: #F2C94C;
+  --color-accent-dark: #D4A92A;
+  --color-accent-soft: #FDF6DC;
+  --color-surface: #FFFFFF;
+  --color-canvas: #F7F8FA;
+  --color-canvas-alt: #EFF2F6;
+  --color-ink: #202938;
+  --color-ink-secondary: #536073;
+  --color-ink-muted: #758195;
+  --color-border: #E2E6EC;
+  --color-border-strong: #CBD3DF;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+}
+
+.blueprint-grid {
+  background-color: #F4F7FA;
+  background-image:
+    linear-gradient(to right, rgba(20, 43, 74, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 43, 74, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.blueprint-grid-dark {
+  background-color: #0B1B30;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.card-surface {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E6EC;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px rgba(11, 27, 48, 0.04);
+}
+
+.card-surface-hover {
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.card-surface-hover:hover {
+  border-color: #B9C4D4;
+  box-shadow: 0 6px 18px rgba(11, 27, 48, 0.06);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 220ms ease-out forwards;
+}
